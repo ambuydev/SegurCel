@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import '../models/user_profile.dart';
@@ -7,6 +8,7 @@ import '../services/auth_service.dart';
 import '../services/localization_service.dart';
 import '../services/purchase_service.dart';
 import '../services/vault_service.dart';
+import '../utils/file_helper.dart';
 import '../utils/promo_code_helper.dart';
 import 'pin_screen.dart';
 
@@ -440,67 +442,69 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 ),
               ],
 
-              const SizedBox(height: 24),
+              if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) ...[
+                const SizedBox(height: 24),
 
-              // Sección Canje de Código Promocional / Regalo
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: cardBg,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: accentAmber.withAlpha(120)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(Icons.card_giftcard, color: accentAmber, size: 20),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            _loc.text('has_gift_code'),
-                            style: TextStyle(color: accentAmber, fontWeight: FontWeight.bold, fontSize: 13),
-                            softWrap: true,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: _promoCodeController,
-                            style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
-                            textCapitalization: TextCapitalization.characters,
-                            decoration: InputDecoration(
-                              hintText: _loc.text('enter_code_hint'),
-                              hintStyle: TextStyle(color: isDark ? Colors.white38 : Colors.black38, fontSize: 12),
-                              filled: true,
-                              fillColor: inputFillColor,
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide.none),
+                // Sección Canje de Código Promocional / Regalo
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: cardBg,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: accentAmber.withAlpha(120)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.card_giftcard, color: accentAmber, size: 20),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              _loc.text('has_gift_code'),
+                              style: TextStyle(color: accentAmber, fontWeight: FontWeight.bold, fontSize: 13),
+                              softWrap: true,
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: accentAmber,
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _promoCodeController,
+                              style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+                              textCapitalization: TextCapitalization.characters,
+                              decoration: InputDecoration(
+                                hintText: _loc.text('enter_code_hint'),
+                                hintStyle: TextStyle(color: isDark ? Colors.white38 : Colors.black38, fontSize: 12),
+                                filled: true,
+                                fillColor: inputFillColor,
+                                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide.none),
+                              ),
+                            ),
                           ),
-                          onPressed: _isRedeemingPromo ? null : _redeemPromoCode,
-                          child: _isRedeemingPromo
-                              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                              : Text(_loc.text('redeem'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
-                        ),
-                      ],
-                    ),
-                  ],
+                          const SizedBox(width: 10),
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: accentAmber,
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            ),
+                            onPressed: _isRedeemingPromo ? null : _redeemPromoCode,
+                            child: _isRedeemingPromo
+                                ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                                : Text(_loc.text('redeem'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
+              ],
 
               const SizedBox(height: 24),
 
@@ -517,6 +521,41 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         _loc.text('activate_pro'),
                         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: Colors.white),
                       ),
+              ),
+
+              const SizedBox(height: 16),
+
+              // Enlaces requeridos por Apple (EULA & Política de Privacidad)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  GestureDetector(
+                    onTap: () => FileHelper.openUrl('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'),
+                    child: Text(
+                      _loc.text('terms_of_use'),
+                      style: TextStyle(
+                        color: isDark ? Colors.white60 : Colors.black54,
+                        fontSize: 12,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '  •  ',
+                    style: TextStyle(color: isDark ? Colors.white38 : Colors.black38, fontSize: 12),
+                  ),
+                  GestureDetector(
+                    onTap: () => FileHelper.openUrl('https://segurcel.app/privacy'),
+                    child: Text(
+                      _loc.text('privacy_policy'),
+                      style: TextStyle(
+                        color: isDark ? Colors.white60 : Colors.black54,
+                        fontSize: 12,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
