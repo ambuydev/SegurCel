@@ -51,7 +51,7 @@ const FOOTER_DICT = {
     support: "Contacto: support.segurcel@gmail.com",
     github: "GitHub (Código Auditable)",
     android: "Descargar en Google Play",
-    ios: "Probar Beta en TestFlight (iOS)",
+    ios: "Unduh di App Store",
     ext: "Extensión PC/Mac (.zip)"
   },
   en: {

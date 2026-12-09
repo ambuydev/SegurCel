@@ -117,3 +117,17 @@ Este archivo contiene el contexto t茅cnico y funcional completo de **SegurCel** 
    - Importaci贸n y Exportaci贸n de Respaldos Cifrados Locales (`.segurcel` Gratuito / `.json` PRO).
    - Actualizaci贸n de Ficha de la Tienda de Google Play Console con Descripciones ASO y Galer铆a de Capturas de Pantalla Marqueadas.
 
+Agregando entrada sobre la resoluci贸n de capturas iOS...
+
+## 9. ?? LECCIONES APRENDIDAS Y REQUISITOS ESTRICTOS DE APPLE APP STORE
+- **Directriz 2.3.10 (Accurate Metadata)**: Apple rechaza tajantemente capturas de pantalla que contengan la barra de estado de Android (iconos de bater韆, wifi, hora) o los botones de navegaci髇 inferiores.
+- **Resoluciones Obligatorias para App Store Connect**:
+  - **iPhone (6.5\")**: Exigen 1284 x 2778 px obligatoriamente.
+  - **iPad (13\")**: Exigen 2048 x 2732 px obligatoriamente.
+  - Las capturas para iPad deben tomarse idealmente ejecutando el c骴igo en Chrome Web con proporciones adaptadas (3:4) para evitar que Apple rechace las im醙enes por tener un dise駉 de tel閒ono rodeado de franjas negras.
+- **C骴igos Promocionales**: Se debe ocultar cualquier campo de entrada de c骴igos promocionales en iOS para evitar rechazos por evadir el sistema de pagos de Apple.
+- **EULA**: Es obligatorio incluir enlaces expl韈itos a los T閞minos de Uso (EULA) y Pol韙icas de Privacidad en cualquier pantalla de suscripci髇 (Paywall).
+- **Simulador vs Real**: Las compras In-App y Suscripciones In-App de Apple no se pueden probar correctamente en los simuladores de iOS.
+
+## 10. ?? MANTENIMIENTO DEL ENTORNO DE DESARROLLO (FLUTTER)
+- **Cach閟 de Compilaci髇:** Las carpetas uild/, .dart_tool/, ios/Pods y macos/Pods pueden llegar a ocupar m鷏tiples Gigabytes por cada proyecto. Se pueden limpiar peri骴icamente usando lutter clean y eliminando los Pods sin riesgo de p閞dida de c骴igo (se regeneran en la pr髕ima compilaci髇).
